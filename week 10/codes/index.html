@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Experiment 10 - Transformer Comparison</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #243b64;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        textarea {
+            width: 100%;
+            height: 65px;
+            padding: 10px;
+            margin-top: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            background: #2457a7;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            margin-top: 20px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #173d78;
+        }
+
+        .result {
+            background: #f0f4fa;
+            padding: 18px;
+            margin-top: 18px;
+            border-radius: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        h3 {
+            color: #2457a7;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>BERT vs DistilGPT-2 vs Flan-T5</h1>
+
+    <p>Experiment 10 - Comparison of Three Transformer Models</p>
+
+    <label>BERT Input (Include [MASK])</label>
+    <textarea id="bert">The data structure that uses LIFO order is a [MASK].</textarea>
+
+    <label>Question / Text for GPT-2 and Flan-T5</label>
+    <textarea id="text">Which data structure uses LIFO order?</textarea>
+
+    <label>Optional Context</label>
+    <textarea id="context" placeholder="Enter additional context"></textarea>
+
+    <button onclick="compareModels()">Compare Models</button>
+
+    <button onclick="goldenTest()">Run Golden Test</button>
+
+    <div id="output"></div>
+
+</div>
+
+<script>
+
+async function compareModels() {
+
+    const output = document.getElementById("output");
+
+    output.innerHTML = "<h3>Processing... Please wait.</h3>";
+
+    try {
+
+        const response = await fetch("/compare", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                bert_text: document.getElementById("bert").value,
+                text: document.getElementById("text").value,
+                context: document.getElementById("context").value
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error("Server error: " + response.status);
+        }
+
+        const data = await response.json();
+
+        output.innerHTML = `
+            <div class="result">
+                <h3>BERT Results</h3>
+                <pre>${JSON.stringify(data.bert, null, 2)}</pre>
+                <p>Execution Time: ${data.bert_ms} ms</p>
+            </div>
+
+            <div class="result">
+                <h3>DistilGPT-2 Results</h3>
+                <p>${data.gpt2}</p>
+                <p>Execution Time: ${data.gpt2_ms} ms</p>
+            </div>
+
+            <div class="result">
+                <h3>Flan-T5 Results</h3>
+                <p>${data.flan}</p>
+                <p>Execution Time: ${data.flan_ms} ms</p>
+            </div>
+        `;
+
+    } catch (error) {
+
+        output.innerHTML = "<h3>Error: " + error.message + "</h3>";
+
+    }
+}
+
+
+async function goldenTest() {
+
+    const output = document.getElementById("output");
+
+    output.innerHTML = "<h3>Running Golden Test... Please wait.</h3>";
+
+    try {
+
+        const response = await fetch("/golden");
+
+        if (!response.ok) {
+            throw new Error("Server error: " + response.status);
+        }
+
+        const data = await response.json();
+
+        output.innerHTML = `
+            <div class="result">
+                <h2>Golden Test Results</h2>
+                <pre>${JSON.stringify(data, null, 2)}</pre>
+            </div>
+        `;
+
+    } catch (error) {
+
+        output.innerHTML = "<h3>Error: " + error.message + "</h3>";
+
+    }
+}
+
+</script>
+
+</body>
+</html>
