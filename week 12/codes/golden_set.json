@@ -1,0 +1,53 @@
+
+[
+  {
+    "id": 1,
+    "question": "What is artificial intelligence?",
+    "expected_keywords": ["machines", "intelligence", "tasks"]
+  },
+  {
+    "id": 2,
+    "question": "What is machine learning?",
+    "expected_keywords": ["data", "learning", "algorithms"]
+  },
+  {
+    "id": 3,
+    "question": "What is deep learning?",
+    "expected_keywords": ["neural", "networks", "layers"]
+  },
+  {
+    "id": 4,
+    "question": "What is natural language processing?",
+    "expected_keywords": ["language", "text", "computer"]
+  },
+  {
+    "id": 5,
+    "question": "What is Python?",
+    "expected_keywords": ["programming", "language", "code"]
+  },
+  {
+    "id": 6,
+    "question": "What is a neural network?",
+    "expected_keywords": ["neurons", "layers", "learning"]
+  },
+  {
+    "id": 7,
+    "question": "What is cloud computing?",
+    "expected_keywords": ["internet", "servers", "resources"]
+  },
+  {
+    "id": 8,
+    "question": "What is a database?",
+    "expected_keywords": ["data", "storage", "organized"]
+  },
+  {
+    "id": 9,
+    "question": "What is generative AI?",
+    "expected_keywords": ["generate", "content", "data"]
+  },
+  {
+    "id": 10,
+    "question": "What is an API?",
+    "expected_keywords": ["application", "interface", "communication"]
+  }
+]
